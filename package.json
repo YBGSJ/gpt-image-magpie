@@ -22,11 +22,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/yang0/magpie-gptfree.git"
+    "url": "https://github.com/YBGSJ/gpt-images-magpie.git"
   },
-  "homepage": "https://github.com/yang0/magpie-gptfree#readme",
+  "homepage": "https://github.com/YBGSJ/gpt-images-magpie#readme",
   "bugs": {
-    "url": "https://github.com/yang0/magpie-gptfree/issues"
+    "url": "https://github.com/YBGSJ/gpt-images-magpie/issues"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",

@@ -25,16 +25,6 @@
 
 ---
 
-## 三毛钱起号池：先备料
-
-号池的原料是普号。**买 GPT 普号可以上 [priceai.cc](https://priceai.cc/)**：
-
-> **三毛钱能买 10 个普号。**
-
-普号同样带图片模型额度，做号池完全够用。买完直接复制提取文本，粘贴进插件就是号池，一分钱都不浪费。
-
----
-
 ## 三步装好，有手就行
 
 ### 第 1 步：在 Magpie 里安装插件
@@ -42,7 +32,7 @@
 打开 Magpie，点顶部 **「插件」** → 切到 **「发现」** → 在最底部的输入框里填入仓库地址：
 
 ```
-https://github.com/yang0/magpie-gptfree
+https://github.com/YBGSJ/gpt-images-magpie
 ```
 
 点右边的 **「安装」**，稍等几秒搞定。
@@ -50,7 +40,7 @@ https://github.com/yang0/magpie-gptfree
 ![在 Magpie 插件页填入 GitHub 仓库地址一键安装](docs/images/install-plugin.jpg)
 
 > [!TIP]
-> 简写 `github:yang0/magpie-gptfree` 同样可以被识别，填哪一个都行。
+> 简写 `github:YBGSJ/gpt-images-magpie` 同样可以被识别，填哪一个都行。
 
 ### 第 2 步：导入账号
 

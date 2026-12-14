@@ -55,7 +55,7 @@ MAX_INPUT_IMAGE_BYTES = 10 * 1024 * 1024
 MAX_PNG_DECODED_BYTES = 100 * 1024 * 1024
 SUPPORTED_OUTPUT_FORMATS = {"", "auto", "png", "webp", "jpeg", "jpg", "gif"}
 
-# Models exposed to clients (mirrors yang0/chatgpt2api-dsh).
+# Models exposed to clients through the picture_v2 pipeline.
 IMAGE_MODELS = (
     "gpt-image-2",
     "gpt-image-2.6",
