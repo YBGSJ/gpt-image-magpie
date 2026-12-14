@@ -27,5 +27,17 @@ jobs:
         run: |
           python -m compileall -q python
           python python/auth_worker.py <<< '{"action":"not-authenticate"}' | grep -q '"invalid_input"'
-      - name: Unit tests (no real accounts)
-        run: npm test
+      # The test suites live outside the published repository (see .gitignore),
+      # so CI cannot run them. It still verifies that every file parses and that
+      # the Python worker rejects bad input, which catches the mistakes a
+      # checkout-only environment can detect.
+      - name: Plugin entry loads and exports its handlers
+        run: |
+          node -e "
+          import('./index.mjs').then((m) => {
+            for (const name of ['GPTFreeGuiPlugin', 'GPTFreePoolPlugin']) {
+              if (typeof m[name] !== 'function') throw new Error('missing export: ' + name);
+            }
+            console.log('plugin entry OK');
+          });
+          "

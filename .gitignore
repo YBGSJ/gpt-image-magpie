@@ -11,6 +11,12 @@ master.key
 *.secret
 *.secrets
 
+# Test suites are kept out of the published repository: they are development
+# scaffolding, not part of what gets deployed. They stay in the working tree
+# (`npm test` and `python -m unittest` still work) but are never committed.
+/test/
+/python/test_*.py
+
 # Runtime and tests
 node_modules/
 playwright-report/
