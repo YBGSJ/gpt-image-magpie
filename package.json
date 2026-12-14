@@ -1,0 +1,79 @@
+{
+  "name": "magpie-gptfree",
+  "version": "0.7.0",
+  "description": "GPT号池：Magpie 多账号批量导入与号池管理插件（支持独立 HTTP 登录与画图）",
+  "type": "module",
+  "main": "./index.mjs",
+  "bin": {
+    "magpie-gptfree": "./bin/import.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "bin",
+    "gui",
+    "python",
+    "!python/test_*.py",
+    "!python/**/__pycache__/**",
+    "!python/**/*.pyc",
+    "README.md",
+    "LICENSE",
+    "icon.svg"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yang0/magpie-gptfree.git"
+  },
+  "homepage": "https://github.com/yang0/magpie-gptfree#readme",
+  "bugs": {
+    "url": "https://github.com/yang0/magpie-gptfree/issues"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:python": "python -m unittest discover -s python -p \"test_*.py\" -v",
+    "check": "node --check index.mjs && node --check lib/dsh-http-auth.mjs && node --check lib/chatgpt-web-image.mjs && node --check lib/chatgpt-web-text.mjs && node --check lib/pool-stats.mjs && node --check bin/import.mjs && node --check lib/importer.mjs && node --check lib/credentials.mjs && node --check lib/pool-vault.mjs && node --check lib/codex-pool.mjs && node --check lib/gui-service.mjs && node --check gui/app.js && node --check gui/entry.js && node --check lib/pool-connection.mjs && node --check lib/native-file-dialog.mjs && node --check lib/provider-native-signin.mjs && node --check lib/pool-settings.mjs && node --check lib/quota-sweep.mjs && node --check lib/web-oauth.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {},
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "opencode",
+    "opencode-plugin",
+    "chatgpt",
+    "codex",
+    "auth",
+    "batch-import"
+  ],
+  "license": "MIT",
+  "magpie": {
+    "name": "GPT号池",
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSJub25lIj48IS0tIEdQVOWPt+axoCDigJQgYWNjb3VudCBwb29sLiBBbiBhY2NvdW50IG9yYml0aW5nIGEgYnJpZ2h0IGNvcmU6IHR3byBvcGVuIGFyY3MgZGVzY3JpYmUgcm90YXRpb24gKHRoZSBwb29sIGN5Y2xlcyBiZXR3ZWVuIGFjY291bnRzKSwgdGhlIGdvbGQgY29yZSBpcyB0aGUgc2xvdCBjdXJyZW50bHkgc2VydmluZy4gRGVsaWJlcmF0ZWx5IG5vIGRvdCBjbHVzdGVyOiB0aHJlZSBub2RlcyBhcnJhbmdlZCBpbiBhIHRyaWFuZ2xlIHJlYWQgYXMgYSBmYWNlIGF0IHNtYWxsIHNpemVzLCB3aGljaCBpcyBub3QgdGhlIG1lYW5pbmcgaGVyZS4gVHdvIG9wZW4gYXJjcyBwbHVzIG9uZSBmb2NhbCBwb2ludCBzdGF5IGxlZ2libGUgZG93biB0byAxNnB4LiBEZXB0aCBpcyBidWlsdCBmcm9tIGZvdXIgY2hlYXAgbGF5ZXJzIGluc3RlYWQgb2YgZmlsdGVycywgc28gdGhlIGljb24gc3RheXMgY3Jpc3Agd2hlbiBzY2FsZWQgdG8gYSAyNOKAkzMycHggc2lkZWJhcjogMS4gcmFkaWFsIGJvZHkgZ3JhZGllbnQg4oCUIG9mZi1jZW50cmUgaGlnaGxpZ2h0LCBuZWFyLWJsYWNrIGVtZXJhbGQgZWRnZSAyLiBpbm5lciByaW0g4oCUIGhhaXJsaW5lIGxpZ2h0IHN0cm9rZSBpbnNpZGUgdGhlIHJvdW5kZWQgc3F1YXJlIDMuIHRvcCBnbG9zcyDigJQgY2xpcHBlZCB3aGl0ZSBncmFkaWVudCBvdmVyIHRoZSB1cHBlciBoYWxmIDQuIGJvdHRvbSBjb250YWN0IHNoYWRlIOKAlCBkYXJrIGdyYWRpZW50IGFsb25nIHRoZSBsb3dlciBlZGdlIC0tPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0icG9vbC1iZyIgY3g9IjMwJSIgY3k9IjE2JSIgcj0iOTAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjNGM0M2Ii8+PHN0b3Agb2Zmc2V0PSIzNCUiIHN0b3AtY29sb3I9IiMxNEIwODUiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMjM5MkYiLz48L3JhZGlhbEdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icG9vbC1nbG9zcyIgeDE9IjMyIiB5MT0iMSIgeDI9IjMyIiB5Mj0iNDIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9IjAuNDAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwb29sLXNoYWRlIiB4MT0iMzIiIHkxPSIzNiIgeDI9IjMyIiB5Mj0iNjIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDEyMDFBIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMTIwMUEiIHN0b3Atb3BhY2l0eT0iMC4zNiIvPjwvbGluZWFyR3JhZGllbnQ+PCEtLSBBcmMgc3Ryb2tlIGZhZGVzIGZyb20gYSBicmlnaHQgbGVhZGluZyBlZGdlIHRvIGEgZGltIHRhaWwuIC0tPjxsaW5lYXJHcmFkaWVudCBpZD0icG9vbC1hcmMiIHgxPSIxMiIgeTE9IjEwIiB4Mj0iNTIiIHkyPSI1NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzlCRjBENCIgc3RvcC1vcGFjaXR5PSIwLjIwIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InBvb2wtY29yZSIgY3g9IjM2JSIgY3k9IjMwJSIgcj0iNzIlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZGQ0U4Ii8+PHN0b3Agb2Zmc2V0PSI0MCUiIHN0b3AtY29sb3I9IiNGRkRFNkIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFRkEzMUEiLz48L3JhZGlhbEdyYWRpZW50PjwhLS0gU29mdCBoYWxvIHNvIHRoZSBjb3JlIHNlcGFyYXRlcyBmcm9tIHRoZSBib2R5IGF0IHNtYWxsIHNpemVzLiAtLT48cmFkaWFsR3JhZGllbnQgaWQ9InBvb2wtaGFsbyIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkZFOUE4IiBzdG9wLW9wYWNpdHk9IjAuMzgiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkU5QTgiIHN0b3Atb3BhY2l0eT0iMCIvPjwvcmFkaWFsR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJwb29sLWNsaXAiPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2Ii8+PC9jbGlwUGF0aD48L2RlZnM+PCEtLSAxLiBCb2R5IC0tPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSJ1cmwoI3Bvb2wtYmcpIi8+PGcgY2xpcC1wYXRoPSJ1cmwoI3Bvb2wtY2xpcCkiPjwhLS0gMy4gVG9wIGdsb3NzIC0tPjxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI0MCIgZmlsbD0idXJsKCNwb29sLWdsb3NzKSIvPjwhLS0gNC4gQm90dG9tIGNvbnRhY3Qgc2hhZGUgLS0+PHJlY3QgeD0iMiIgeT0iMzYiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyNiIgZmlsbD0idXJsKCNwb29sLXNoYWRlKSIvPjwhLS0gMi4gSW5uZXIgcmltIC0tPjxyZWN0IHg9IjIuNzUiIHk9IjIuNzUiIHdpZHRoPSI1OC41IiBoZWlnaHQ9IjU4LjUiIHJ4PSIxNS40IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIwLjI0IiBzdHJva2Utd2lkdGg9IjEuNCIvPjwvZz48IS0tIENvcmUgaGFsbywgZHJhd24gdW5kZXIgdGhlIGFyY3Mgc28gdGhlIGFyY3Mgc3RheSBjcmlzcCAtLT48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMyIgZmlsbD0idXJsKCNwb29sLWhhbG8pIi8+PCEtLSBUd28gb3BlbiBhcmNzLCByb3RhdGVkIHNvIHRoZSBnYXAgcmVhZHMgYXMgbW90aW9uIHJhdGhlciB0aGFuIGEgZmFjZSAtLT48ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0icm90YXRlKC01MCAzMiAzMikiPjxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIwLjUiIHN0cm9rZT0idXJsKCNwb29sLWFyYykiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iNzAgNTkiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMi41IiBzdHJva2U9InVybCgjcG9vbC1hcmMpIiBzdHJva2Utd2lkdGg9IjMuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNDQgMzUiLz48L2c+PCEtLSBGb2NhbCBjb3JlOiB0aGUgYWNjb3VudCBjdXJyZW50bHkgc2VydmluZyAtLT48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1LjYiIGZpbGw9InVybCgjcG9vbC1jb3JlKSIvPjxjaXJjbGUgY3g9IjMwLjYiIGN5PSIzMC40IiByPSIxLjUiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45Ii8+PC9zdmc+",
+    "page": {
+      "title": "GPT号池",
+      "titles": {
+        "zh": "GPT号池",
+        "zh-TW": "GPT號池"
+      },
+      "file": "gui/entry.html",
+      "service": {
+        "port": 37986,
+        "option": "port"
+      },
+      "keepAlive": true
+    },
+    "actions": [
+      {
+        "id": "batch-import",
+        "menu": "provider",
+        "title": "打开 GPT号池",
+        "titles": {
+          "zh": "打开 GPT号池",
+          "zh-TW": "開啟 GPT號池"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="gptfree-session" content="__GPTFREE_SESSION__">
+  <title>GPT号池 · 多账号批量导入与管理</title>
+  <!-- Inline so the page never issues a /favicon.ico request the service has to 404. -->
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPCEtLQogICAgR1BU5Y+35rGgIOKAlCBhY2NvdW50IHBvb2wuCgogICAgQW4gYWNjb3VudCBvcmJpdGluZyBhIGJyaWdodCBjb3JlOiB0d28gb3BlbiBhcmNzIGRlc2NyaWJlIHJvdGF0aW9uICh0aGUgcG9vbAogICAgY3ljbGVzIGJldHdlZW4gYWNjb3VudHMpLCB0aGUgZ29sZCBjb3JlIGlzIHRoZSBzbG90IGN1cnJlbnRseSBzZXJ2aW5nLgoKICAgIERlbGliZXJhdGVseSBubyBkb3QgY2x1c3RlcjogdGhyZWUgbm9kZXMgYXJyYW5nZWQgaW4gYSB0cmlhbmdsZSByZWFkIGFzIGEKICAgIGZhY2UgYXQgc21hbGwgc2l6ZXMsIHdoaWNoIGlzIG5vdCB0aGUgbWVhbmluZyBoZXJlLiBUd28gb3BlbiBhcmNzIHBsdXMgb25lCiAgICBmb2NhbCBwb2ludCBzdGF5IGxlZ2libGUgZG93biB0byAxNnB4LgoKICAgIERlcHRoIGlzIGJ1aWx0IGZyb20gZm91ciBjaGVhcCBsYXllcnMgaW5zdGVhZCBvZiBmaWx0ZXJzLCBzbyB0aGUgaWNvbiBzdGF5cwogICAgY3Jpc3Agd2hlbiBzY2FsZWQgdG8gYSAyNOKAkzMycHggc2lkZWJhcjoKICAgICAgMS4gcmFkaWFsIGJvZHkgZ3JhZGllbnQg4oCUIG9mZi1jZW50cmUgaGlnaGxpZ2h0LCBuZWFyLWJsYWNrIGVtZXJhbGQgZWRnZQogICAgICAyLiBpbm5lciByaW0gICAgICAgICAgICDigJQgaGFpcmxpbmUgbGlnaHQgc3Ryb2tlIGluc2lkZSB0aGUgcm91bmRlZCBzcXVhcmUKICAgICAgMy4gdG9wIGdsb3NzICAgICAgICAgICAg4oCUIGNsaXBwZWQgd2hpdGUgZ3JhZGllbnQgb3ZlciB0aGUgdXBwZXIgaGFsZgogICAgICA0LiBib3R0b20gY29udGFjdCBzaGFkZSDigJQgZGFyayBncmFkaWVudCBhbG9uZyB0aGUgbG93ZXIgZWRnZQogIC0tPgogIDxkZWZzPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJwb29sLWJnIiBjeD0iMzAlIiBjeT0iMTYlIiByPSI5MCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNjNGM0M2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMzQlIiBzdG9wLWNvbG9yPSIjMTRCMDg1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAyMzkyRiIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBvb2wtZ2xvc3MiIHgxPSIzMiIgeTE9IjEiIHgyPSIzMiIgeTI9IjQyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMC40MCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBvb2wtc2hhZGUiIHgxPSIzMiIgeTE9IjM2IiB4Mj0iMzIiIHkyPSI2MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMDEyMDFBIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMDEyMDFBIiBzdG9wLW9wYWNpdHk9IjAuMzYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CgogICAgPCEtLSBBcmMgc3Ryb2tlIGZhZGVzIGZyb20gYSBicmlnaHQgbGVhZGluZyBlZGdlIHRvIGEgZGltIHRhaWwuIC0tPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwb29sLWFyYyIgeDE9IjEyIiB5MT0iMTAiIHgyPSI1MiIgeTI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM5QkYwRDQiIHN0b3Atb3BhY2l0eT0iMC4yMCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KCiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9InBvb2wtY29yZSIgY3g9IjM2JSIgY3k9IjMwJSIgcj0iNzIlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRkNFOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjQwJSIgc3RvcC1jb2xvcj0iI0ZGREU2QiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNFRkEzMUEiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CgogICAgPCEtLSBTb2Z0IGhhbG8gc28gdGhlIGNvcmUgc2VwYXJhdGVzIGZyb20gdGhlIGJvZHkgYXQgc21hbGwgc2l6ZXMuIC0tPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJwb29sLWhhbG8iIGN4PSI1MCUiIGN5PSI1MCUiIHI9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGRkU5QTgiIHN0b3Atb3BhY2l0eT0iMC4zOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGRkU5QTgiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KCiAgICA8Y2xpcFBhdGggaWQ9InBvb2wtY2xpcCI+CiAgICAgIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2Ii8+CiAgICA8L2NsaXBQYXRoPgogIDwvZGVmcz4KCiAgPCEtLSAxLiBCb2R5IC0tPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSJ1cmwoI3Bvb2wtYmcpIi8+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNwb29sLWNsaXApIj4KICAgIDwhLS0gMy4gVG9wIGdsb3NzIC0tPgogICAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQwIiBmaWxsPSJ1cmwoI3Bvb2wtZ2xvc3MpIi8+CiAgICA8IS0tIDQuIEJvdHRvbSBjb250YWN0IHNoYWRlIC0tPgogICAgPHJlY3QgeD0iMiIgeT0iMzYiIHdpZHRoPSI2MCIgaGVpZ2h0PSIyNiIgZmlsbD0idXJsKCNwb29sLXNoYWRlKSIvPgogICAgPCEtLSAyLiBJbm5lciByaW0gLS0+CiAgICA8cmVjdCB4PSIyLjc1IiB5PSIyLjc1IiB3aWR0aD0iNTguNSIgaGVpZ2h0PSI1OC41IiByeD0iMTUuNCIKICAgICAgICAgIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9IjAuMjQiIHN0cm9rZS13aWR0aD0iMS40Ii8+CiAgPC9nPgoKICA8IS0tIENvcmUgaGFsbywgZHJhd24gdW5kZXIgdGhlIGFyY3Mgc28gdGhlIGFyY3Mgc3RheSBjcmlzcCAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIxMyIgZmlsbD0idXJsKCNwb29sLWhhbG8pIi8+CgogIDwhLS0gVHdvIG9wZW4gYXJjcywgcm90YXRlZCBzbyB0aGUgZ2FwIHJlYWRzIGFzIG1vdGlvbiByYXRoZXIgdGhhbiBhIGZhY2UgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InJvdGF0ZSgtNTAgMzIgMzIpIj4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjIwLjUiIHN0cm9rZT0idXJsKCNwb29sLWFyYykiIHN0cm9rZS13aWR0aD0iMyIKICAgICAgICAgICAgc3Ryb2tlLWRhc2hhcnJheT0iNzAgNTkiLz4KICAgIDxjaXJjbGUgY3g9IjMyIiBjeT0iMzIiIHI9IjEyLjUiIHN0cm9rZT0idXJsKCNwb29sLWFyYykiIHN0cm9rZS13aWR0aD0iMy42IgogICAgICAgICAgICBzdHJva2UtZGFzaGFycmF5PSI0NCAzNSIvPgogIDwvZz4KCiAgPCEtLSBGb2NhbCBjb3JlOiB0aGUgYWNjb3VudCBjdXJyZW50bHkgc2VydmluZyAtLT4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSI1LjYiIGZpbGw9InVybCgjcG9vbC1jb3JlKSIvPgogIDxjaXJjbGUgY3g9IjMwLjYiIGN5PSIzMC40IiByPSIxLjUiIGZpbGw9IiNGRkZGRkYiIGZpbGwtb3BhY2l0eT0iMC45Ii8+Cjwvc3ZnPgo=">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-entry="__GPTFREE_ENTRY_MODE__">
+  <div class="shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!--
+    GPT号池 — account pool.
+
+    An account orbiting a bright core: two open arcs describe rotation (the pool
+    cycles between accounts), the gold core is the slot currently serving.
+
+    Deliberately no dot cluster: three nodes arranged in a triangle read as a
+    face at small sizes, which is not the meaning here. Two open arcs plus one
+    focal point stay legible down to 16px.
+
+    Depth is built from four cheap layers instead of filters, so the icon stays
+    crisp when scaled to a 24–32px sidebar:
+      1. radial body gradient — off-centre highlight, near-black emerald edge
+      2. inner rim            — hairline light stroke inside the rounded square
+      3. top gloss            — clipped white gradient over the upper half
+      4. bottom contact shade — dark gradient along the lower edge
+  -->
+  <defs>
+    <radialGradient id="pool-bg" cx="30%" cy="16%" r="90%">
+      <stop offset="0%" stop-color="#63F3C6"/>
+      <stop offset="34%" stop-color="#14B085"/>
+      <stop offset="100%" stop-color="#02392F"/>
+    </radialGradient>
+
+    <linearGradient id="pool-gloss" x1="32" y1="1" x2="32" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pool-shade" x1="32" y1="36" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#01201A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#01201A" stop-opacity="0.36"/>
+    </linearGradient>
+
+    <!-- Arc stroke fades from a bright leading edge to a dim tail. -->
+    <linearGradient id="pool-arc" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#9BF0D4" stop-opacity="0.20"/>
+    </linearGradient>
+
+    <radialGradient id="pool-core" cx="36%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#FFFCE8"/>
+      <stop offset="40%" stop-color="#FFDE6B"/>
+      <stop offset="100%" stop-color="#EFA31A"/>
+    </radialGradient>
+
+    <!-- Soft halo so the core separates from the body at small sizes. -->
+    <radialGradient id="pool-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE9A8" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#FFE9A8" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="pool-clip">
+      <rect x="2" y="2" width="60" height="60" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. Body -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pool-bg)"/>
+
+  <g clip-path="url(#pool-clip)">
+    <!-- 3. Top gloss -->
+    <rect x="2" y="2" width="60" height="40" fill="url(#pool-gloss)"/>
+    <!-- 4. Bottom contact shade -->
+    <rect x="2" y="36" width="60" height="26" fill="url(#pool-shade)"/>
+    <!-- 2. Inner rim -->
+    <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.4"
+          stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="1.4"/>
+  </g>
+
+  <!-- Core halo, drawn under the arcs so the arcs stay crisp -->
+  <circle cx="32" cy="32" r="13" fill="url(#pool-halo)"/>
+
+  <!-- Two open arcs, rotated so the gap reads as motion rather than a face -->
+  <g fill="none" stroke-linecap="round" transform="rotate(-50 32 32)">
+    <circle cx="32" cy="32" r="20.5" stroke="url(#pool-arc)" stroke-width="3"
+            stroke-dasharray="70 59"/>
+    <circle cx="32" cy="32" r="12.5" stroke="url(#pool-arc)" stroke-width="3.6"
+            stroke-dasharray="44 35"/>
+  </g>
+
+  <!-- Focal core: the account currently serving -->
+  <circle cx="32" cy="32" r="5.6" fill="url(#pool-core)"/>
+  <circle cx="30.6" cy="30.4" r="1.5" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>
+</span>
+        <div>
+          <div class="brand__title">GPT号池 <span>多账号批量导入与管理</span></div>
+          <div class="brand__sub">本地加密号池 · 文本可编辑修正 · 每个账号独立同步到 Providers</div>
+        </div>
+      </div>
+      <div class="header-status">
+        <span class="ui-pill" id="runtimePill"><span class="status-dot" id="runtimeDot"></span><span id="runtimeText">本地运行</span></span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1 class="hero__title">批量导入与号池管理</h1>
+        <p class="hero__text">选择 TXT 文件或直接粘贴多行账号进入下方编辑框，可随时编辑修正格式异常行；所有入池账号会自动分别同步到 Magpie Providers 供多账号轮询与故障转移。</p>
+      </section>
+
+      <div class="tabs ui-segmented app-tabs" role="tablist" aria-label="功能">
+        <button type="button" role="tab" class="tab ui-segmented-btn ui-segmented-btn-active" aria-selected="true" data-tab="import">批量导入</button>
+        <button type="button" role="tab" class="tab ui-segmented-btn" aria-selected="false" data-tab="pool">我的账号池 <span id="poolCount" class="ui-segmented-count">—</span></button>
+        <button type="button" role="tab" class="tab ui-segmented-btn" aria-selected="false" data-tab="stats">额度统计</button>
+        <button type="button" role="tab" class="tab ui-segmented-btn" aria-selected="false" data-tab="policy">轮转策略与日志</button>
+      </div>
+
+      <!-- ============================ import ============================ -->
+      <section id="importPanel" class="panel ui-panel" role="tabpanel">
+        <div id="oauthCard" class="oauth-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-head__title"><span class="step-badge">OAuth</span> 网页登录授权</h2>
+              <p class="section-head__desc">类似 Provider 网页登录：跳转浏览器授权，或复制链接到任意浏览器/无痕窗口登录并自动入池。</p>
+            </div>
+            <button id="oauthStart" type="button" class="ui-btn ui-btn-primary ui-btn-sm">生成授权链接</button>
+          </div>
+          <div id="oauthBox" class="oauth-box hidden">
+            <div id="oauthWaitingArea" class="oauth-waiting">
+              <div class="oauth-row">
+                <input id="oauthUrlInput" type="text" readonly spellcheck="false" aria-label="网页授权链接">
+                <button id="oauthOpen" type="button" class="ui-btn ui-btn-primary ui-btn-sm">打开网页授权</button>
+                <button id="oauthCopy" type="button" class="ui-btn ui-btn-outline ui-btn-sm">复制链接</button>
+                <button id="oauthCancel" type="button" class="ui-btn ui-btn-outline ui-btn-sm">取消</button>
+              </div>
+              <div id="oauthStatus" class="ui-status-body" role="status">等待网页完成登录授权…</div>
+              <div class="oauth-row">
+                <input id="oauthCallbackInput" type="text" spellcheck="false" autocomplete="off" placeholder="若在其他浏览器/远程授权或未自动回传，粘贴跳转后的完整回调地址（http://localhost:1455/auth/callback?code=...）">
+                <button id="oauthSubmitCallback" type="button" class="ui-btn ui-btn-outline ui-btn-sm">提交回调</button>
+              </div>
+            </div>
+            <div id="oauthResult" class="oauth-result hidden" role="status">
+              <span id="oauthResultText"></span>
+              <button id="oauthViewPool" type="button" class="ui-btn ui-btn-outline ui-btn-xs hidden">查看我的账号池</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2 class="section-head__title"><span class="step-badge">01</span> 批量导入账号</h2>
+            <p class="section-head__desc">单批最多 100 条 · 可多次追加，累计支持 1000 个多账号轮询</p>
+          </div>
+        </div>
+
+        <div class="format-guide">
+          <div class="format-guide__title">支持导入的账号格式规范（每行一条，分隔符兼容 <code>----</code> 或 <code>---</code>）：</div>
+          <div class="format-guide__list">
+            <div><span class="fmt-tag">格式 1 标准三字段</span><code>邮箱----密码----2FA密钥</code> <span class="ui-muted">（自动后台 HTTP OAuth + TOTP 换取 Token 入池）</span></div>
+            <div><span class="fmt-tag">格式 2 带邮箱链接</span><code>邮箱----密码----2FA密钥----https://mail.xxx.store/...</code> <span class="ui-muted">（自动识别前三项登录，不主动请求链接）</span></div>
+            <div><span class="fmt-tag">格式 3/4 带 Token</span><code>邮箱----密码----2FA密钥----eyJhbGci...</code> <span class="ui-muted">（也兼容 5 段结尾附 refresh_token，优先复用、过期自动重登）</span></div>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="选择或拖入 TXT 文件到文本框">
+          <div class="dropzone__row">
+            <div>
+              <div class="dropzone__title">选择或拖入 .txt 账号文件（加载后可在下方直接编辑）</div>
+              <div id="fileName" class="dropzone__hint">文件内容会直接填入下方文本框；若某行格式不对可直接改好后再导入</div>
+            </div>
+            <button id="selectFile" type="button" class="ui-btn ui-btn-outline ui-btn-sm">选择 TXT 文件</button>
+          </div>
+          <input id="fileInput" type="file" accept=".txt,text/plain" aria-label="选择账号 TXT 文件" class="dropzone__input">
+        </div>
+
+        <div class="editor-head">
+          <label class="editor-head__label" for="pasteAccounts">账号列表文本框（可直接粘贴，或选择文件后在此编辑修正）</label>
+          <span id="lineCount" class="ui-muted" style="font-size:11.5px">0 行有效文本</span>
+        </div>
+        <textarea id="pasteAccounts" rows="9" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" placeholder="user1@example.com----password----BASE32TOTPSECRET&#10;user2@example.com----password----BASE32TOTPSECRET----https://mail.xxx.store/...&#10;user3@example.com----password----BASE32TOTPSECRET----eyJhbGci...&#10;user4@example.com----password----BASE32TOTPSECRET----eyJhbGci...----rt_refresh_token"></textarea>
+        <p class="footnote">提示：可多次批量导入追加到同一个号池。密码、2FA 密钥、JWT 与邮箱链接只保存在本机内存和加密号池中，预览和状态仅显示脱敏邮箱。</p>
+
+        <div class="ui-toolbar" style="margin-top:.75rem">
+          <button id="checkPaste" type="button" class="ui-btn ui-btn-outline ui-btn-sm">检查账号格式</button>
+          <button id="clearPaste" type="button" class="ui-btn ui-btn-outline ui-btn-sm">清空输入</button>
+          <label class="check" style="margin-left:auto"><input type="checkbox" id="skipInvalid"> <span>跳过格式错误行，仅导入有效账号</span></label>
+        </div>
+
+        <div class="options-panel">
+          <label class="proxy-row" for="proxyInput">
+            <span class="proxy-row__label">HTTP(S) 代理（可选）</span>
+            <input id="proxyInput" type="url" class="ui-input-sm" spellcheck="false" autocomplete="off" placeholder="例如 http://127.0.0.1:7897（留空则直连，不再自动探测本地代理）">
+          </label>
+          <label class="check"><input type="checkbox" id="consent"> <span>我确认这些账号由我本人持有或已获授权管理。</span></label>
+          <div class="actions">
+            <button id="startButton" class="ui-btn ui-btn-primary ui-btn-md" type="button" disabled>导入并授权入池</button>
+            <span class="ui-muted" style="font-size:11.5px" id="startHint">勾选授权确认后即可批量入池；编辑文本后直接点导入也会自动重检</span>
+          </div>
+        </div>
+
+        <div id="previewBox" class="hidden" style="margin-top:1.25rem">
+          <div class="section-head">
+            <h2 class="section-head__title"><span class="step-badge">02</span> 检查导入预览</h2>
+            <div class="ui-status-body" id="counts"></div>
+          </div>
+          <div id="validation" class="ui-callout ui-callout--error hidden" role="alert" style="margin-bottom:.75rem"></div>
+          <div class="ui-table-scroll" style="max-height:18.75rem">
+            <table class="ui-table">
+              <thead><tr><th>行号</th><th>账号</th><th>识别格式</th><th>状态</th></tr></thead>
+              <tbody id="previewRows"></tbody>
+            </table>
+          </div>
+          <p class="footnote">仅显示脱敏邮箱。密码、2FA 密钥、JWT 和邮箱链接不会出现在预览或日志中。</p>
+        </div>
+
+        <div id="progressBox" class="hidden" style="margin-top:1.25rem">
+          <div class="section-head">
+            <h2 class="section-head__title"><span class="step-badge">03</span> 批量导入进度</h2>
+            <span class="ui-muted" style="font-size:.75rem" id="progressCaption">准备中…</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="导入进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-stats">
+            <div><strong id="doneCount">0</strong><span>已处理</span></div>
+            <div><strong id="addedCount">0</strong><span>成功入池</span></div>
+            <div><strong id="reusedCount">0</strong><span>复用 Token</span></div>
+            <div><strong id="failedCount">0</strong><span>失败</span></div>
+          </div>
+          <div id="events" class="event-log" role="log" aria-live="polite"></div>
+          <div class="actions" style="margin-top:.875rem">
+            <button id="cancelButton" class="ui-btn ui-btn-danger ui-btn-sm" type="button">停止导入</button>
+            <button id="againButton" class="ui-btn ui-btn-outline ui-btn-sm hidden" type="button">清空并导入下一批</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Alerts needing attention: shown above every tab so a broken pool is
+           never hidden behind whichever view happens to be open. -->
+      <div id="alertBanner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+      <!-- ============================= pool ============================= -->
+      <section id="poolPanel" class="panel ui-panel hidden" role="tabpanel">
+        <div class="section-head">
+          <h2 class="section-head__title">我的多账号池</h2>
+          <div class="ui-toolbar-group">
+            <button id="refreshAllPool" type="button" class="ui-btn ui-btn-primary ui-btn-sm">全部检测 / 刷新授权</button>
+            <button id="syncProviders" type="button" class="ui-btn ui-btn-outline ui-btn-sm">同步到 Providers</button>
+            <button id="refreshAccounts" type="button" class="ui-btn ui-btn-outline ui-btn-sm">刷新列表</button>
+            <button id="goOAuth" type="button" class="ui-btn ui-btn-outline ui-btn-sm">+ 网页登录授权</button>
+            <button id="goImport" type="button" class="ui-btn ui-btn-outline ui-btn-sm">+ 继续批量导入</button>
+          </div>
+        </div>
+        <p class="section-head__desc">每个入池账号都会分别同步到 Magpie Providers 成为独立可勾选账号；打开某一行右侧的「优先使用」开关，即可将该账号加入优先号池（生图与对话均优先调度，限流后自动切到其余账号）。</p>
+        <div class="pool-toolbar">
+          <div id="poolSummary" class="pool-summary">加载中…</div>
+          <input id="poolProxyInput" type="url" class="ui-input-sm pool-proxy" spellcheck="false" autocomplete="off" aria-label="刷新用代理地址" placeholder="刷新代理（可选）如 http://127.0.0.1:7890">
+        </div>
+        <div class="pool-filters">
+          <input id="poolSearch" type="search" class="ui-input-sm pool-search" spellcheck="false"
+                 autocomplete="off" aria-label="搜索账号" placeholder="搜索邮箱…">
+          <div class="pool-filter-chips" role="group" aria-label="按状态筛选">
+            <button type="button" class="ui-chip is-active" data-filter="all">全部</button>
+            <button type="button" class="ui-chip" data-filter="available">可用</button>
+            <button type="button" class="ui-chip" data-filter="limited">限流</button>
+            <button type="button" class="ui-chip" data-filter="quarantined">已暂停</button>
+            <button type="button" class="ui-chip" data-filter="reauth">需重授权</button>
+          </div>
+          <span id="poolFilterCount" class="pool-filter-count" aria-live="polite"></span>
+        </div>
+        <div id="poolList" class="account-list"></div>
+      </section>
+
+      <!-- ============================= stats ============================ -->
+      <section id="statsPanel" class="panel ui-panel hidden" role="tabpanel">
+        <div class="section-head">
+          <h2 class="section-head__title">生图额度统计</h2>
+          <div class="ui-toolbar-group">
+            <button id="refreshStatsQuota" type="button" class="ui-btn ui-btn-primary ui-btn-sm">刷新全部额度</button>
+            <button id="reloadStats" type="button" class="ui-btn ui-btn-outline ui-btn-sm">重新读取</button>
+          </div>
+        </div>
+        <p class="section-head__desc">实时读取号池各账号在 ChatGPT Web 端的 <code>image_gen</code> 生图剩余额度及本机调用统计；未检测或查询失败时如实展示状态，绝不伪造数值。</p>
+        <div class="pool-toolbar">
+          <div id="statsMeta" class="pool-summary">加载中…</div>
+          <input id="statsProxyInput" type="url" class="ui-input-sm pool-proxy" spellcheck="false" autocomplete="off" aria-label="额度检测代理地址" placeholder="检测代理（可选）如 http://127.0.0.1:7890">
+        </div>
+
+        <div class="stats-grid" id="statsCards" aria-label="额度统计概览">
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <div>
+                <div class="stat-card__label">当前账号</div>
+                <div class="stat-card__value" id="statTotalAccounts">0</div>
+                <div class="stat-card__note">号池中已入池账号数</div>
+              </div>
+              <span class="stat-card__icon stat-card__icon--info" aria-hidden="true">◉</span>
+            </div>
+          </article>
+          <article class="stat-card stat-card-active">
+            <div class="stat-card__head">
+              <div>
+                <div class="stat-card__label">可用账号</div>
+                <div class="stat-card__value" id="statActiveAccounts">0</div>
+                <div class="stat-card__note">Token 有效且有剩余生图额度</div>
+              </div>
+              <span class="stat-card__icon stat-card__icon--success" aria-hidden="true">✓</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <div>
+                <div class="stat-card__label">限流账号</div>
+                <div class="stat-card__value" id="statLimitedAccounts">0</div>
+                <div class="stat-card__note">剩余额度为 0 或触发限流</div>
+              </div>
+              <span class="stat-card__icon stat-card__icon--warning" aria-hidden="true">◷</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <div>
+                <div class="stat-card__label">剩余额度</div>
+                <div class="stat-card__value" id="statTotalQuota">0</div>
+                <div class="stat-card__note" id="statQuotaNote">从上游状态接口读取</div>
+              </div>
+              <span class="stat-card__icon" aria-hidden="true">▦</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <div>
+                <div class="stat-card__label">成功调用</div>
+                <div class="stat-card__value" id="statTotalSuccess">0</div>
+                <div class="stat-card__note">本机累计生图成功次数</div>
+              </div>
+              <span class="stat-card__icon stat-card__icon--success" aria-hidden="true">↗</span>
+            </div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__head">
+              <div>
+                <div class="stat-card__label">失败调用</div>
+                <div class="stat-card__value" id="statTotalFail">0</div>
+                <div class="stat-card__note">本机累计生图失败次数</div>
+              </div>
+              <span class="stat-card__icon stat-card__icon--error" aria-hidden="true">!</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="statsHint" class="ui-callout ui-callout--warning hidden" role="status" style="margin-top:.875rem"></div>
+
+        <div class="section-head section-head--top">
+          <h2 class="section-head__title">账号额度明细</h2>
+          <span id="statsTableSub" class="section-head__desc" style="margin:0">点击单行「检测额度」可向 chatgpt.com 刷新该账号最新生图额度</span>
+        </div>
+        <div class="ui-table-scroll" style="max-height:22.5rem">
+          <table class="ui-table">
+            <thead>
+              <tr>
+                <th>账号</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>剩余生图额度</th>
+                <th>成功 / 失败</th>
+                <th>最近检测</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="statsRows"></tbody>
+          </table>
+        </div>
+        <!-- Usage trend: how fast the pool is being spent, and how long it lasts. -->
+        <div id="trendCard" class="trend-card hidden">
+          <div class="trend-head">
+            <span class="trend-title">最近 7 天用量</span>
+            <span id="trendNote" class="trend-note"></span>
+          </div>
+          <div id="trendChart" class="trend-chart" role="img" aria-label="最近七天每日生图调用次数"></div>
+        </div>
+      </section>
+
+      <!-- ============================ policy ============================ -->
+      <section id="policyPanel" class="panel ui-panel hidden" role="tabpanel">
+        <div class="section-head">
+          <h2 class="section-head__title">轮转策略</h2>
+          <div class="ui-toolbar-group">
+            <button id="savePolicy" type="button" class="ui-btn ui-btn-primary ui-btn-sm">保存策略</button>
+          </div>
+        </div>
+        <p class="section-head__desc">决定一次生图请求先试哪个账号。无论选哪种策略，<strong>额度耗尽或正在冷却的账号都会自动排到最后</strong>，不会再有「每次都撞同一个号」的情况。</p>
+        <div id="strategyCards" class="strategy-cards" role="radiogroup" aria-label="轮转策略"></div>
+        <div class="policy-options">
+          <label class="check"><input type="checkbox" id="skipRateLimited">
+            <span>跳过限流账号：额度为 0 或冷却未到期的账号排到队尾</span></label>
+          <label class="check"><input type="checkbox" id="respectPreferredSlot">
+            <span>尊重 Magpie 的首选账号：在 Providers 里设为首选的那个账号优先</span></label>
+        </div>
+        <p id="policyHint" class="footnote"></p>
+
+        <div class="section-head section-head--top">
+          <h2 class="section-head__title">定时额度巡检</h2>
+          <div class="ui-toolbar-group">
+            <button id="runSweep" type="button" class="ui-btn ui-btn-outline ui-btn-sm">立即巡检一次</button>
+          </div>
+        </div>
+        <p class="section-head__desc">后台定期向 chatgpt.com 读取每个账号的剩余生图额度（只调用 <code>/conversation/init</code>，<strong>不消耗生图次数</strong>），让号池不再依赖几天前的旧数字。</p>
+        <div class="policy-options">
+          <label class="check"><input type="checkbox" id="sweepEnabled">
+            <span>启用定时巡检</span></label>
+          <label class="check"><input type="checkbox" id="sweepPauseDuringImport">
+            <span>批量导入进行时暂停巡检</span></label>
+        </div>
+        <div class="policy-grid">
+          <label class="proxy-row proxy-row--stacked" for="sweepInterval">
+            <span class="proxy-row__label">巡检间隔（分钟，0 = 只在插件启动时跑一次）</span>
+            <input id="sweepInterval" type="number" class="ui-input-sm" min="0" max="1440" step="5" inputmode="numeric">
+          </label>
+          <label class="proxy-row proxy-row--stacked" for="sweepStale">
+            <span class="proxy-row__label">跳过刚检测过的账号（分钟）</span>
+            <input id="sweepStale" type="number" class="ui-input-sm" min="5" max="1440" step="5" inputmode="numeric">
+          </label>
+        </div>
+        <p id="sweepHint" class="footnote"></p>
+
+        <div class="section-head section-head--top">
+          <h2 class="section-head__title">提醒与通知</h2>
+          <div class="ui-toolbar-group">
+            <button id="saveAlerts" type="button" class="ui-btn ui-btn-primary ui-btn-sm">保存提醒设置</button>
+          </div>
+        </div>
+        <p class="section-head__desc">号池出问题时主动提醒：全部账号被限流、token 即将过期、续期失败、账号被暂停。<strong>页面横幅无需配置</strong>；填了 Webhook 会同时推送到企业微信 / 钉钉 / Telegram。</p>
+        <div class="policy-options">
+          <label class="check"><input type="checkbox" id="alertsBanner">
+            <span>在页面顶部显示提醒横幅</span></label>
+          <label class="check"><input type="checkbox" id="autoRenew">
+            <span>到期前自动续期（提前 24 小时）</span></label>
+          <label class="check"><input type="checkbox" id="autoBackup">
+            <span>每天自动备份号池（保留 7 份）</span></label>
+        </div>
+        <div class="policy-grid">
+          <label class="proxy-row proxy-row--stacked" for="alertWebhook">
+            <span class="proxy-row__label">Webhook 地址（可选）</span>
+            <input id="alertWebhook" type="url" class="ui-input-sm" spellcheck="false" autocomplete="off"
+                   placeholder="https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...">
+          </label>
+          <label class="proxy-row proxy-row--stacked" for="alertFormat">
+            <span class="proxy-row__label">Webhook 格式</span>
+            <select id="alertFormat" class="ui-input-sm">
+              <option value="json">通用 JSON</option>
+              <option value="wecom">企业微信</option>
+              <option value="dingtalk">钉钉</option>
+              <option value="telegram">Telegram</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions" style="margin-top:.5rem">
+          <button id="testAlert" type="button" class="ui-btn ui-btn-outline ui-btn-sm">发送测试通知</button>
+        </div>
+        <p id="alertHint" class="footnote"></p>
+
+        <div class="section-head section-head--top">
+          <h2 class="section-head__title">备份与恢复</h2>
+          <div class="ui-toolbar-group">
+            <button id="exportBackup" type="button" class="ui-btn ui-btn-primary ui-btn-sm">导出加密备份</button>
+            <button id="snapshotBackup" type="button" class="ui-btn ui-btn-outline ui-btn-sm">立即备份一次</button>
+          </div>
+        </div>
+        <p class="section-head__desc">号池文件用本机密钥加密，<strong>换机器无法读取</strong>。导出备份会用你设置的密码重新加密，一个文件即可迁移或恢复；每天还会自动备份一份到 <code>backups/</code>。</p>
+        <div class="policy-grid">
+          <label class="proxy-row proxy-row--stacked" for="backupPassphrase">
+            <span class="proxy-row__label">备份密码（至少 8 位，请自行保存好）</span>
+            <input id="backupPassphrase" type="password" class="ui-input-sm" autocomplete="new-password">
+          </label>
+          <label class="proxy-row proxy-row--stacked" for="backupFile">
+            <span class="proxy-row__label">选择备份文件（恢复用）</span>
+            <input id="backupFile" type="file" accept=".json,application/json" class="ui-input-sm">
+          </label>
+        </div>
+        <div class="actions" style="margin-top:.5rem">
+          <button id="restoreMerge" type="button" class="ui-btn ui-btn-outline ui-btn-sm">恢复（合并）</button>
+          <button id="restoreReplace" type="button" class="ui-btn ui-btn-danger ui-btn-sm">恢复（覆盖现有号池）</button>
+        </div>
+        <p id="backupHint" class="footnote"></p>
+
+        <div class="section-head section-head--top">
+          <h2 class="section-head__title">运行日志</h2>
+          <div class="ui-toolbar-group">
+            <button id="reloadLogs" type="button" class="ui-btn ui-btn-outline ui-btn-sm">刷新日志</button>
+            <button id="copyLogs" type="button" class="ui-btn ui-btn-outline ui-btn-sm">复制全部</button>
+          </div>
+        </div>
+        <p class="section-head__desc">每次账号尝试一行，含账号哈希标签、结果与错误码；<strong>不含邮箱、密码、Token 或 URL</strong>。排查「为什么没换号」直接看这里。</p>
+        <div class="log-toolbar">
+          <label class="check"><input type="checkbox" id="logOnlyFailures"> <span>只看失败</span></label>
+          <select id="logLimit" class="ui-input-sm" aria-label="日志条数" style="flex:none;width:auto">
+            <option value="50">最近 50 条</option>
+            <option value="100" selected>最近 100 条</option>
+            <option value="300">最近 300 条</option>
+            <option value="500">最近 500 条</option>
+          </select>
+        </div>
+        <div id="logView" class="log-view" role="log" aria-live="polite">加载中…</div>
+      </section>
+    </main>
+
+    <footer class="app-footer">GPT号池 · 所有凭证仅在本机处理。请遵守上游使用规则与账号授权范围。</footer>
+  </div>
+
+  <div id="toastHost" class="ui-toast-host" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
