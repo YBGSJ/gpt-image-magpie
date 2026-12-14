@@ -1,8 +1,8 @@
 """Standalone ChatGPT Web picture_v2 image generation & editing worker.
 
-Adapted from chatgpt2api-native (OpenAIBackendAPI + conversation protocol)
-using only curl_cffi + Python standard library (zero Pillow / FastAPI / pybase64).
-One request per process: reads JSON on stdin, writes sanitized JSON on stdout.
+Uses only curl_cffi + the Python standard library (no Pillow / FastAPI /
+pybase64). One request per process: reads JSON on stdin, writes sanitized JSON
+on stdout.
 """
 from __future__ import annotations
 

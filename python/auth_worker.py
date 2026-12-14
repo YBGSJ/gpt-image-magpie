@@ -1,11 +1,11 @@
-"""Standalone DSH-style Platform HTTP auth worker for Magpie GPTFree.
+"""Standalone Platform HTTP auth worker for Magpie GPTFree.
 
-Adapted from yang0/chatgpt2api-dsh/scripts/auth-worker.py (user-requested).
-Uses the original HTTP authorization/password/TOTP/token flow, not Playwright
-or Codex CLI. The login protocol is OpenAI Platform OAuth, not Codex OAuth.
+Speaks the HTTP authorization / password / TOTP / token flow directly — no
+Playwright and no Codex CLI. The login protocol is OpenAI Platform OAuth, not
+Codex OAuth.
 
 The bundled utils/sentinel.py and utils/pkce.py are MIT-licensed code from
-basketikun/chatgpt2api; source and copyright are recorded in THIRD_PARTY.md.
+another project; source and copyright are recorded in THIRD_PARTY.md.
 """
 from __future__ import annotations
 
